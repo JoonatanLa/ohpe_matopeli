@@ -33,7 +33,6 @@ class SnakeGame(QGraphicsView):
 
     def keyPressEvent(self, event):
         key = event.key()
-        arrow_keys = (Qt.Key_Left, Qt.Key_Right, Qt.Key_Up, Qt.Key_Down)
         
         # starting game by button
         if not self.game_started:
