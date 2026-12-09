@@ -38,10 +38,11 @@ class SnakeGame(QGraphicsView):
         
         # starting game by button
         if not self.game_started:
-            if key == event.key():
+            if key not in (Qt.Key_Left, Qt.Key_Right, Qt.Key_Up, Qt.Key_Down):
                 self.game_started = True
                 self.scene().clear()
                 self.start_game()
+            return
 
         if key in (Qt.Key_Left, Qt.Key_Right, Qt.Key_Up, Qt.Key_Down):
             # päivitetään suunta vain jos se ei ole vastakkainen valitulle suunnalle
@@ -71,6 +72,7 @@ class SnakeGame(QGraphicsView):
         # board limits
         if new_head in self.snake or not (0 <= new_head[0] < GRID_WIDTH) or not (0 <= new_head[1] < GRID_HEIGHT):
             self.timer.stop()
+            self.game_started = False
 
             # Game over text
             game_over_text = self.scene().addText("Game Over", QFont("Arial", 24))
@@ -82,7 +84,8 @@ class SnakeGame(QGraphicsView):
             for freq in (600, 450, 300, 150):
                 winsound.Beep(freq, 140)
                 time.sleep(0.03)
-                
+             
+          
             return
 
         self.snake.insert(0, new_head)
