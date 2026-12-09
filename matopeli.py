@@ -1,6 +1,8 @@
 # 'pip install PySide6' tarvitaan 
 import sys
 import random
+import winsound
+import time
 from PySide6.QtWidgets import QApplication, QGraphicsView, QGraphicsScene, QMenu
 from PySide6.QtGui import QPainter, QPen, QBrush, QFont
 from PySide6.QtCore import Qt, QTimer
@@ -78,11 +80,12 @@ class SnakeGame(QGraphicsView):
             text_x = (self.width() - text_width) / 2
             game_over_text.setPos(text_x, GRID_HEIGHT * CELL_SIZE / 2)
 
-            # restart text
-            restart_text = self.scene().addText("Press any key to start new game", QFont("Arial", 14))
-            restart_width = restart_text.boundingRect().width()
-            restart_x = (self.width() - restart_width) / 2
-            restart_text.setPos(restart_x, GRID_HEIGHT * CELL_SIZE / 2 + 40)
+            # sound when dying
+            for freq in (600, 450, 300, 150):
+                winsound.Beep(freq, 140)
+                time.sleep(0.03)
+             
+          
             return
 
         self.snake.insert(0, new_head)
